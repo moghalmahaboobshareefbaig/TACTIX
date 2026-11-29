@@ -3,6 +3,21 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Pause, Play, RotateCcw, Video } from "lucide-react";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const smoothStep = (start, end, value) => {
+  const t = clamp((value - start) / (end - start), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+const ACTION_PROFILES = {
+  A: { phases: ["RECEIVE", "CUSHION", "GUIDE", "RESET"], legDrive: 0.3, lean: 0.12, jump: 0.02 },
+  B: { phases: ["PREPARE", "CONTACT", "RELEASE", "RECOVER"], legDrive: 0.8, lean: 0.16, jump: 0.02 },
+  C: { phases: ["APPROACH", "FEINT", "TOUCH", "ACCELERATE"], legDrive: 0.4, lean: 0.2, jump: 0.04 },
+  D: { phases: ["PLANT", "STRIKE", "FOLLOW THROUGH", "RECOVER"], legDrive: 1.2, lean: 0.24, jump: 0.04 },
+  E: { phases: ["CLOSE DOWN", "TACKLE", "WIN BALL", "RESET"], legDrive: 0.6, lean: 0.3, jump: 0.03 },
+  F: { phases: ["TRACK BALL", "JUMP", "HEADER", "LAND"], legDrive: 0.35, lean: 0.18, jump: 0.28 },
+  G: { phases: ["SET", "DIVE", "SAVE", "RECOVER"], legDrive: 0.35, lean: 0.6, jump: 0.22 },
+  H: { phases: ["APPROACH", "STRIKE", "FLIGHT", "RESET"], legDrive: 1.05, lean: 0.22, jump: 0.06 },
+};
 
 function PitchLine({ position, size }) {
   return (
@@ -59,18 +74,9 @@ function AnimatedPlayer({ technique, progressRef, playingRef, speedRef }) {
   const rightElbowRef = useRef();
   const ballRef = useRef();
   const rig = technique?.rig || {};
-  const isGoalkeeper = technique?.category_code === "G";
-  const motion =
-    {
-    A: { leg: 0.95, lean: 0.12, jump: 0.04 },
-    B: { leg: 1.05, lean: 0.14, jump: 0.03 },
-    C: { leg: 1.3, lean: 0.16, jump: 0.08 },
-    D: { leg: 1.5, lean: 0.22, jump: 0.05 },
-    E: { leg: 1.05, lean: 0.28, jump: 0.04 },
-    F: { leg: 0.95, lean: 0.2, jump: 0.3 },
-    G: { leg: 1.2, lean: 0.6, jump: 0.24 },
-    H: { leg: 1.1, lean: 0.22, jump: 0.08 },
-    }[technique?.category_code || "B"] || { leg: 1, lean: 0.15, jump: 0.05 };
+  const category = technique?.category_code || "B";
+  const isGoalkeeper = category === "G";
+  const motion = ACTION_PROFILES[category] || ACTION_PROFILES.B;
   const shirtColor = technique?.teamSide === "away" ? "#dc2626" : "#2563eb";
 
   useFrame(({ clock }, delta) => {
@@ -80,88 +86,124 @@ function AnimatedPlayer({ technique, progressRef, playingRef, speedRef }) {
 
     const progress = progressRef.current;
     const cycle = progress * Math.PI * 2;
-    const swing = Math.sin(cycle);
-    const contact = Math.max(0, Math.sin(Math.PI * progress));
-    const phaseAmplitude = motion.leg;
+    const rhythm = Math.sin(cycle);
+    const contact = smoothStep(0.34, 0.47, progress) * (1 - smoothStep(0.55, 0.7, progress));
+    const followThrough = smoothStep(0.5, 0.72, progress) * (1 - smoothStep(0.82, 0.98, progress));
+    const aerialMotion = Math.sin(Math.PI * clamp((progress - 0.15) / 0.72, 0, 1));
+    const legDrive = motion.legDrive * contact;
     const bodyLift = Number(rig.bodyY ?? 0);
     const bodyRoll = clamp(Number(rig.bodyRoll ?? 0), -1.2, 1.2);
     const angle = (key, fallback = 0) =>
       clamp(Number(rig[key] ?? fallback), -1.5, 1.5);
 
     if (rootRef.current) {
-      rootRef.current.position.x = isGoalkeeper
-        ? Math.sin(cycle) * 0.62
-        : technique?.category_code === "E"
-          ? swing * 0.18
-          : swing * 0.08;
+      const dive = Math.sin(Math.PI * clamp((progress - 0.2) / 0.62, 0, 1));
+      rootRef.current.position.x =
+        category === "G" ? dive * 0.72
+          : category === "E" ? smoothStep(0.08, 0.4, progress) * 0.42 - smoothStep(0.68, 0.95, progress) * 0.42
+            : category === "C" ? rhythm * 0.13
+              : rhythm * 0.045;
       rootRef.current.position.y =
-        Math.abs(swing) * motion.jump + Math.max(0, bodyLift) * contact * 0.3;
-      rootRef.current.rotation.z = isGoalkeeper
-        ? bodyRoll * contact + swing * 0.12
-        : -angle("torsoLean", 0.12) * 0.18 + swing * motion.lean;
+        (category === "F" || category === "G" ? Math.max(0, aerialMotion) * motion.jump : Math.abs(rhythm) * motion.jump * 0.25)
+        + Math.max(0, bodyLift) * contact * 0.3;
+      rootRef.current.rotation.z =
+        category === "G" ? bodyRoll * dive
+          : category === "E" ? -motion.lean * (1 - followThrough)
+            : -angle("torsoLean", 0.12) * 0.18 + rhythm * motion.lean * 0.2;
     }
     if (torsoRef.current) {
-      torsoRef.current.rotation.x = angle("torsoLean", 0.12) * 0.35 + swing * 0.13;
-      torsoRef.current.rotation.y = angle("torsoTwist", 0.2) * 0.25 + swing * 0.2;
-      torsoRef.current.rotation.z = isGoalkeeper ? bodyRoll * contact * 0.5 : swing * 0.06;
+      torsoRef.current.rotation.x =
+        angle("torsoLean", 0.12) * 0.35
+        + (category === "F" ? -aerialMotion * 0.22 : category === "E" ? -contact * 0.16 : rhythm * 0.04);
+      torsoRef.current.rotation.y =
+        angle("torsoTwist", 0.2) * 0.25
+        + (category === "C" ? rhythm * 0.42 : category === "B" || category === "D" || category === "H" ? followThrough * 0.28 : 0);
+      torsoRef.current.rotation.z = isGoalkeeper ? bodyRoll * aerialMotion * 0.5 : rhythm * motion.lean * 0.12;
     }
     if (headRef.current) {
-      headRef.current.rotation.x = angle("headTilt", 0.1) * 0.3 - swing * 0.08;
+      headRef.current.rotation.x =
+        angle("headTilt", 0.1) * 0.3 + (category === "F" ? -contact * 0.42 : rhythm * 0.025);
     }
     if (leftHipRef.current) {
-      leftHipRef.current.rotation.x = angle("lHip", 0.15) + swing * phaseAmplitude * 0.42;
-      leftHipRef.current.rotation.z = -swing * phaseAmplitude * 0.22;
+      leftHipRef.current.rotation.x = angle("lHip", 0.15) - legDrive * 0.28 + rhythm * 0.08;
+      leftHipRef.current.rotation.z = -rhythm * (category === "C" ? 0.22 : 0.08);
     }
     if (leftKneeRef.current) {
-      leftKneeRef.current.rotation.x =
-        angle("lKnee", 0.25) + Math.max(0, -swing) * phaseAmplitude * 0.35;
-      leftKneeRef.current.rotation.z = Math.max(0, -swing) * 0.22;
+      leftKneeRef.current.rotation.x = angle("lKnee", 0.25) + Math.max(0, -rhythm) * (category === "E" ? 0.45 : 0.16);
+      leftKneeRef.current.rotation.z = Math.max(0, -rhythm) * 0.12;
     }
     if (rightHipRef.current) {
       rightHipRef.current.rotation.x =
-        angle("rHip", -0.5) + swing * phaseAmplitude * 0.7 + contact * 0.38;
-      rightHipRef.current.rotation.z = swing * phaseAmplitude * 0.24;
+        angle("rHip", -0.5) + rhythm * 0.08
+        + (category === "A" ? contact * 0.35 : category === "C" ? Math.max(0, rhythm) * 0.38 : legDrive);
+      rightHipRef.current.rotation.z = rhythm * (category === "C" || category === "E" ? 0.2 : 0.08);
     }
     if (rightKneeRef.current) {
       rightKneeRef.current.rotation.x =
-        angle("rKnee", 0.35) + Math.max(0, swing) * phaseAmplitude * 0.58;
-      rightKneeRef.current.rotation.z = Math.max(0, swing) * 0.28;
+        angle("rKnee", 0.35) + (category === "A" ? contact * 0.42 : category === "C" ? Math.max(0, rhythm) * 0.36 : legDrive * 0.65);
+      rightKneeRef.current.rotation.z = Math.max(0, rhythm) * (category === "C" ? 0.3 : 0.12);
     }
     if (leftArmRef.current) {
-      leftArmRef.current.rotation.x = angle("lShoulder", 0.4) * 0.25 - swing * 0.55;
+      leftArmRef.current.rotation.x = angle("lShoulder", 0.4) * 0.25 - rhythm * (category === "C" ? 0.72 : 0.3);
       leftArmRef.current.rotation.z = isGoalkeeper
-        ? -1.05 - contact * 0.55
-        : angle("lShoulder", 0.4) * 0.2 + 0.16 + swing * 0.32;
+        ? -1.05 - aerialMotion * 0.55
+        : category === "F" ? -0.72
+          : category === "E" ? angle("lShoulder", 0.4) * 0.35 + contact * 0.3
+            : angle("lShoulder", 0.4) * 0.2 + 0.16 + rhythm * 0.18;
     }
     if (rightArmRef.current) {
-      rightArmRef.current.rotation.x = angle("rShoulder", -0.4) * 0.25 + swing * 0.55;
+      rightArmRef.current.rotation.x = angle("rShoulder", -0.4) * 0.25 + rhythm * (category === "C" ? 0.72 : 0.3);
       rightArmRef.current.rotation.z = isGoalkeeper
-        ? 1.05 + contact * 0.55
-        : -angle("rShoulder", -0.4) * 0.2 - 0.16 - swing * 0.32;
+        ? 1.05 + aerialMotion * 0.55
+        : category === "F" ? 0.72
+          : category === "E" ? -angle("rShoulder", -0.4) * 0.35 - contact * 0.3
+            : -angle("rShoulder", -0.4) * 0.2 - 0.16 - rhythm * 0.18;
     }
-    if (leftElbowRef.current) leftElbowRef.current.rotation.x = 0.15 + Math.max(0, swing) * 0.25;
-    if (rightElbowRef.current) rightElbowRef.current.rotation.x = 0.15 + Math.max(0, -swing) * 0.25;
+    if (leftElbowRef.current) leftElbowRef.current.rotation.x = 0.15 + Math.max(0, rhythm) * 0.2;
+    if (rightElbowRef.current) rightElbowRef.current.rotation.x = 0.15 + Math.max(0, -rhythm) * 0.2;
 
     if (ballRef.current) {
       const arcType = rig.arcType || "ground";
       const baseX = clamp((Number(rig.ballX ?? 0.55) - 0.5) * 1.5, -1.2, 1.2);
       const height = clamp((Number(rig.ballY ?? 0.22) - 0.22) * 0.35, 0, 0.9);
-      const travel = arcType === "cushion" || arcType === "down" ? 0.32 : 1.65;
-      let ballX = baseX + progress * travel;
+      const flight = smoothStep(0.45, 0.9, progress);
+      const approach = smoothStep(0.02, 0.46, progress);
+      const lateral = clamp(Number(rig.ballZ ?? 0) * 0.65, -0.55, 0.55);
+      let ballX = baseX;
       let ballY = 0.13;
+      let ballZ = 0.55 + lateral;
 
-      if (arcType === "lateral") ballX += Math.sin(cycle) * 0.55;
-      if (arcType === "loft" || arcType === "curve") {
-        ballY += Math.sin(Math.PI * progress) * Math.max(0.35, height);
-      } else if (arcType === "down" || arcType === "cushion") {
-        ballY += (1 - progress) * height;
-      }
-      if (isGoalkeeper) {
-        ballX = 1.5 - progress * 3 + baseX * 0.2;
-        ballY = 0.38 + Math.sin(Math.PI * progress) * Math.max(0.2, height);
+      if (category === "A") {
+        const incomingHeight = Math.max(0.25, height);
+        ballX = baseX + 1.35 * (1 - approach) + (progress > 0.58 ? (progress - 0.58) * (arcType === "lateral" ? 1.8 : 0.5) : 0);
+        ballY = 0.13 + incomingHeight * (1 - approach);
+        ballZ += progress > 0.58 ? lateral * smoothStep(0.58, 0.88, progress) : 0;
+      } else if (category === "C") {
+        ballX = baseX + 0.35 + Math.sin(cycle * 2) * 0.16;
+        ballZ += Math.sin(cycle * 2) * 0.2;
+      } else if (category === "E") {
+        ballX = baseX + 1.05 - smoothStep(0.15, 0.65, progress) * 0.75;
+      } else if (category === "F") {
+        const headerFlight = smoothStep(0.5, 0.95, progress);
+        ballX = baseX + 1.3 - headerFlight * 1.7;
+        ballY = 0.35 + height + Math.sin(Math.PI * progress) * Math.max(0.3, height);
+        ballZ += lateral * (1 - headerFlight);
+      } else if (category === "G") {
+        const save = smoothStep(0.42, 0.58, progress);
+        ballX = 1.6 - save * 1.45 + baseX * 0.2;
+        ballY = 0.35 + Math.sin(Math.PI * progress) * Math.max(0.2, height);
+      } else {
+        const travel = category === "D" ? 2.2 : category === "H" ? 2 : 1.55;
+        ballX = baseX + flight * travel;
+        if (arcType === "loft" || arcType === "curve") {
+          ballY += Math.sin(Math.PI * flight) * Math.max(0.35, height);
+        }
+        if (arcType === "lateral" || arcType === "curve") {
+          ballZ += Math.sin(Math.PI * flight) * lateral;
+        }
       }
 
-      ballRef.current.position.set(ballX, ballY, 0.55);
+      ballRef.current.position.set(ballX, ballY, ballZ);
       ballRef.current.rotation.z = clock.getElapsedTime() * 5;
     }
   });
@@ -345,14 +387,8 @@ export default function TechniquePoseViewer({
   );
 
   const playerName = titleOverride || technique?.name || "Football technique";
-  const phase =
-    progress < 0.25
-      ? "PREPARE"
-      : progress < 0.5
-        ? "STRIKE"
-        : progress < 0.75
-          ? "FOLLOW THROUGH"
-          : "RECOVER";
+  const phases = ACTION_PROFILES[technique?.category_code]?.phases || ACTION_PROFILES.B.phases;
+  const phase = phases[Math.min(phases.length - 1, Math.floor(progress * phases.length))];
 
   const togglePlayback = () => {
     if (isPlaying) setProgress(progressRef.current);

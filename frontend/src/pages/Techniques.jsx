@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { AlertCircle, BookOpen, Compass, Search, Target } from "lucide-react";
+import { AlertCircle, BookOpen, Compass, Search, Target, Video } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 import TechniquePhotoPoseOverlay from "../components/TechniquePhotoPoseOverlay";
+import TechniquePoseViewer from "../components/TechniquePoseViewer";
 import { footballApi } from "../services/api";
 
 export default function Techniques() {
@@ -218,6 +219,24 @@ export default function Techniques() {
                   </div>
                 </div>
               </div>
+
+              {/* Technique-specific animated demonstration */}
+              <section className="p-4 rounded-xl bg-slate-950/80 border border-sky-500/25 space-y-3">
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                    <Video className="w-3.5 h-3.5" /> {selected.name} Demonstration
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-1">
+                    The movement and ball path follow this skill's category and pose data. Select another skill to see its own action.
+                  </p>
+                </div>
+                <TechniquePoseViewer technique={selected} />
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  <span className="font-semibold text-sky-300">Contact:</span> {selected.pose.contact_surface}
+                  <span className="text-slate-600"> · </span>
+                  <span className="font-semibold text-emerald-300">Follow-through:</span> {selected.pose.follow_through}
+                </p>
+              </section>
 
               {/* Common Mistake */}
               <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-2.5">
