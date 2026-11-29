@@ -47,7 +47,7 @@ Open `http://localhost:5173`.
 
 ## Presentation Deployment
 
-This repository includes a Render Blueprint in `render.yaml` for the FastAPI backend and React frontend. After pushing to GitHub, sign in to Render, create a new Blueprint from this repository, and deploy both services. The frontend is configured for `https://tactix-presentation.onrender.com` and the API for `https://tactix-api.onrender.com`; if Render assigns different URLs, update `CORS_ORIGINS` on the API and `VITE_API_URL` on the frontend.
+This repository includes a Render Blueprint in `render.yaml` for the FastAPI backend and React frontend. After pushing to GitHub, sign in to Render, create a new Blueprint from this repository, and deploy both services. The frontend is configured for `https://tactix-presentation.onrender.com` and the API for `https://tactix-api-71c4.onrender.com`; if Render assigns different URLs, update `CORS_ORIGINS` on the API and `VITE_API_URL` on the frontend.
 
 The free backend uses local SQLite unless Turso environment variables are configured. Free instances use ephemeral storage, so configure a persistent database before relying on presentation accounts or saved data. `GEMINI_API_KEY` is optional; the AI coach has a local fallback.
 

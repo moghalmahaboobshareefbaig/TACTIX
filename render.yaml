@@ -24,7 +24,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        value: https://tactix-api.onrender.com
+        value: https://tactix-api-71c4.onrender.com
     routes:
       - type: rewrite
         source: /*
