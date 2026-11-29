@@ -1,0 +1,176 @@
+{
+  "dataset_summary": {
+    "curriculum_drills_count": 40,
+    "outcomes_rows": 720,
+    "train_rows": 504,
+    "val_rows": 108,
+    "test_rows": 108,
+    "missing_values_handled": {
+      "weekly_training_minutes": 15,
+      "drill_completion_rate": 28,
+      "strategy": "Median imputation inside ColumnTransformer fitted strictly on training split"
+    },
+    "outcome_distribution": {
+      "Win": 322,
+      "Loss": 216,
+      "Draw": 182
+    }
+  },
+  "selected_classifier": "Gradient Boosting",
+  "selected_regressor": "Gradient Boosting",
+  "classification_comparison": [
+    {
+      "model": "Majority Baseline",
+      "cv_macro_f1": 0.2064,
+      "val_accuracy": 0.4444,
+      "val_macro_f1": 0.2051,
+      "test_accuracy": 0.4444,
+      "test_macro_f1": 0.2051
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_macro_f1": 0.6134,
+      "val_accuracy": 0.6481,
+      "val_macro_f1": 0.5992,
+      "test_accuracy": 0.6204,
+      "test_macro_f1": 0.5069
+    },
+    {
+      "model": "Random Forest",
+      "cv_macro_f1": 0.5527,
+      "val_accuracy": 0.6296,
+      "val_macro_f1": 0.5698,
+      "test_accuracy": 0.6574,
+      "test_macro_f1": 0.5262
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_macro_f1": 0.6084,
+      "val_accuracy": 0.6759,
+      "val_macro_f1": 0.6249,
+      "test_accuracy": 0.6204,
+      "test_macro_f1": 0.5713
+    }
+  ],
+  "regression_comparison": [
+    {
+      "model": "Mean Baseline",
+      "val_rmse": 7.129,
+      "val_mae": 5.666,
+      "val_r2": -0.0013,
+      "test_rmse": 7.409,
+      "test_mae": 6.093,
+      "test_r2": -0.0067
+    },
+    {
+      "model": "Ridge Regression",
+      "val_rmse": 3.185,
+      "val_mae": 2.607,
+      "val_r2": 0.8001,
+      "test_rmse": 3.064,
+      "test_mae": 2.558,
+      "test_r2": 0.8278
+    },
+    {
+      "model": "Random Forest",
+      "val_rmse": 3.332,
+      "val_mae": 2.696,
+      "val_r2": 0.7812,
+      "test_rmse": 3.245,
+      "test_mae": 2.65,
+      "test_r2": 0.8068
+    },
+    {
+      "model": "Gradient Boosting",
+      "val_rmse": 2.82,
+      "val_mae": 2.316,
+      "val_r2": 0.8433,
+      "test_rmse": 2.597,
+      "test_mae": 2.105,
+      "test_r2": 0.8763
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "Win",
+      "Draw",
+      "Loss"
+    ],
+    "matrix": [
+      [
+        37,
+        9,
+        2
+      ],
+      [
+        11,
+        7,
+        9
+      ],
+      [
+        3,
+        7,
+        23
+      ]
+    ]
+  },
+  "test_classification_report": {
+    "Win": {
+      "precision": 0.725,
+      "recall": 0.771,
+      "f1": 0.747
+    },
+    "Draw": {
+      "precision": 0.304,
+      "recall": 0.259,
+      "f1": 0.28
+    },
+    "Loss": {
+      "precision": 0.676,
+      "recall": 0.697,
+      "f1": 0.687
+    }
+  },
+  "top_features": [
+    {
+      "feature": "passing_options",
+      "importance": 0.2967
+    },
+    {
+      "feature": "progression_phase",
+      "importance": 0.2006
+    },
+    {
+      "feature": "pressing_effectiveness",
+      "importance": 0.1878
+    },
+    {
+      "feature": "weekly_training_minutes",
+      "importance": 0.0643
+    },
+    {
+      "feature": "tactical_focus_Pressing",
+      "importance": 0.0472
+    },
+    {
+      "feature": "transition_readiness",
+      "importance": 0.0378
+    },
+    {
+      "feature": "drill_completion_rate",
+      "importance": 0.0377
+    },
+    {
+      "feature": "fwd_drills_completed",
+      "importance": 0.0229
+    },
+    {
+      "feature": "mid_drills_completed",
+      "importance": 0.0208
+    },
+    {
+      "feature": "team_compactness",
+      "importance": 0.0172
+    }
+  ]
+}

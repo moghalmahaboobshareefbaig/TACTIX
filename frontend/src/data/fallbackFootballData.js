@@ -1,0 +1,205 @@
+export const PITCH_LENGTH = 105;
+export const PITCH_WIDTH = 68;
+
+export function pitchTo3D(x_m, z_m, y = 0) {
+  return [x_m - 52.5, y, z_m - 34];
+}
+
+export function threeDToPitch(x_3d, z_3d) {
+  return {
+    x: Math.max(0.8, Math.min(PITCH_LENGTH - 0.8, Number((x_3d + 52.5).toFixed(2)))),
+    z: Math.max(0.8, Math.min(PITCH_WIDTH - 0.8, Number((z_3d + 34).toFixed(2)))),
+  };
+}
+
+const p = (id, team, number, role, tactical_role, x, z) => ({
+  id,
+  team,
+  number,
+  role,
+  tactical_role,
+  x,
+  z,
+  position: { x, y: z, z },
+  attributes: { speed: 78, passing: 79, defending: 72, stamina: 84 },
+  movement_state: "idle",
+});
+
+export const DEFAULT_FORMATIONS_LOCAL = [
+  {
+    id: "FORM_433",
+    name: "4-3-3 Attacking",
+    formation_type: "4-3-3",
+    description: "Wide attacking front three supported by a three-player midfield and back four.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H02", "home", 2, "defender", "RB", 24, 56),
+      p("H04", "home", 4, "defender", "RCB", 21, 42.5),
+      p("H05", "home", 5, "defender", "LCB", 21, 25.5),
+      p("H03", "home", 3, "defender", "LB", 24, 12),
+      p("H06", "home", 6, "midfielder", "CDM", 38, 34),
+      p("H08", "home", 8, "midfielder", "RCM", 46.5, 47),
+      p("H10", "home", 10, "midfielder", "LCM", 46.5, 21),
+      p("H07", "home", 7, "forward", "RW", 67, 56),
+      p("H09", "home", 9, "forward", "ST", 72, 34),
+      p("H11", "home", 11, "forward", "LW", 67, 12),
+    ],
+  },
+  {
+    id: "FORM_442",
+    name: "4-4-2 Classic Balanced",
+    formation_type: "4-4-2",
+    description: "Two compact banks of four with a twin-striker partnership.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H02", "home", 2, "defender", "RB", 23, 56),
+      p("H04", "home", 4, "defender", "RCB", 20.5, 42),
+      p("H05", "home", 5, "defender", "LCB", 20.5, 26),
+      p("H03", "home", 3, "defender", "LB", 23, 12),
+      p("H07", "home", 7, "midfielder", "RM", 44, 56),
+      p("H06", "home", 6, "midfielder", "RCM", 42, 41),
+      p("H08", "home", 8, "midfielder", "LCM", 42, 27),
+      p("H11", "home", 11, "midfielder", "LM", 44, 12),
+      p("H09", "home", 9, "forward", "RST", 66, 42),
+      p("H10", "home", 10, "forward", "LST", 63.5, 26),
+    ],
+  },
+  {
+    id: "FORM_4231",
+    name: "4-2-3-1 Double Pivot",
+    formation_type: "4-2-3-1",
+    description: "Two holding midfielders shielding the defence while a #10 supports the striker.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H02", "home", 2, "defender", "RB", 24, 55.5),
+      p("H04", "home", 4, "defender", "RCB", 21, 42.5),
+      p("H05", "home", 5, "defender", "LCB", 21, 25.5),
+      p("H03", "home", 3, "defender", "LB", 24, 12.5),
+      p("H06", "home", 6, "midfielder", "RDM", 37.5, 42),
+      p("H08", "home", 8, "midfielder", "LDM", 37.5, 26),
+      p("H07", "home", 7, "midfielder", "RAM", 57, 54),
+      p("H10", "home", 10, "midfielder", "CAM", 56, 34),
+      p("H11", "home", 11, "midfielder", "LAM", 57, 14),
+      p("H09", "home", 9, "forward", "ST", 72.5, 34),
+    ],
+  },
+  {
+    id: "FORM_352",
+    name: "3-5-2 Wing-Back Control",
+    formation_type: "3-5-2",
+    description: "Three centre-backs with wing-backs and a central midfield triangle.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H04", "home", 4, "defender", "RCB", 22, 47),
+      p("H05", "home", 5, "defender", "CCB", 20, 34),
+      p("H03", "home", 3, "defender", "LCB", 22, 21),
+      p("H02", "home", 2, "midfielder", "RWB", 45, 59),
+      p("H06", "home", 6, "midfielder", "CDM", 38, 34),
+      p("H08", "home", 8, "midfielder", "RCM", 49, 44),
+      p("H10", "home", 10, "midfielder", "LCM", 49, 24),
+      p("H11", "home", 11, "midfielder", "LWB", 45, 9),
+      p("H09", "home", 9, "forward", "RST", 69, 41),
+      p("H07", "home", 7, "forward", "LST", 67, 27),
+    ],
+  },
+  {
+    id: "FORM_4141",
+    name: "4-1-4-1 Anchor Shield",
+    formation_type: "4-1-4-1",
+    description: "Single holding anchor protecting a flat back four.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H02", "home", 2, "defender", "RB", 23, 55.5),
+      p("H04", "home", 4, "defender", "RCB", 20.5, 42),
+      p("H05", "home", 5, "defender", "LCB", 20.5, 26),
+      p("H03", "home", 3, "defender", "LB", 23, 12.5),
+      p("H06", "home", 6, "midfielder", "CDM", 34, 34),
+      p("H07", "home", 7, "midfielder", "RM", 48, 56.5),
+      p("H08", "home", 8, "midfielder", "RCM", 47, 42.5),
+      p("H10", "home", 10, "midfielder", "LCM", 47, 25.5),
+      p("H11", "home", 11, "midfielder", "LM", 48, 11.5),
+      p("H09", "home", 9, "forward", "ST", 70, 34),
+    ],
+  },
+  {
+    id: "FORM_532",
+    name: "5-3-2 Counter-Attack Block",
+    formation_type: "5-3-2",
+    description: "Five-defender block with three central midfielders and a twin counter-attacking strike pair.",
+    is_default: true,
+    players: [
+      p("H01", "home", 1, "goalkeeper", "GK", 5.5, 34),
+      p("H02", "home", 2, "defender", "RWB", 26, 58),
+      p("H04", "home", 4, "defender", "RCB", 19, 46),
+      p("H05", "home", 5, "defender", "CCB", 17.5, 34),
+      p("H06", "home", 6, "defender", "LCB", 19, 22),
+      p("H03", "home", 3, "defender", "LWB", 26, 10),
+      p("H08", "home", 8, "midfielder", "RCM", 41, 44),
+      p("H07", "home", 7, "midfielder", "CDM", 35, 34),
+      p("H10", "home", 10, "midfielder", "LCM", 41, 24),
+      p("H09", "home", 9, "forward", "RST", 66, 41),
+      p("H11", "home", 11, "forward", "LST", 64, 27),
+    ],
+  },
+];
+
+export const DEFAULT_AWAY_PLAYERS_LOCAL = DEFAULT_FORMATIONS_LOCAL[0].players.map((pl) => ({
+  ...pl,
+  id: `A${String(pl.number).padStart(2, "0")}`,
+  team: "away",
+  x: Number((PITCH_LENGTH - pl.x).toFixed(2)),
+  z: Number((PITCH_WIDTH - pl.z).toFixed(2)),
+  position: {
+    x: Number((PITCH_LENGTH - pl.x).toFixed(2)),
+    y: Number((PITCH_WIDTH - pl.z).toFixed(2)),
+    z: Number((PITCH_WIDTH - pl.z).toFixed(2)),
+  },
+}));
+
+export const DEFAULT_SCENARIOS_LOCAL = [
+  {
+    id: "SC_FOOTBALL_001",
+    title: "Defending a Counterattack",
+    difficulty: "Intermediate",
+    category: "Defensive Transition",
+    tactical_mode: "defensive",
+    recommended_formation: "4-1-4-1",
+    objective: "Organize the defensive line and holding midfield to stop a fast opposition counterattack.",
+    ball: { x: 45, z: 36 },
+  },
+  {
+    id: "SC_FOOTBALL_002",
+    title: "Breaking a Defensive Block",
+    difficulty: "Intermediate",
+    category: "Attacking Build-Up",
+    tactical_mode: "attacking",
+    recommended_formation: "4-2-3-1",
+    objective: "Create attacking width and clean forward passing triangles against a compact low block.",
+    ball: { x: 58, z: 34 },
+  },
+  {
+    id: "SC_FOOTBALL_003",
+    title: "High Pressing",
+    difficulty: "Advanced",
+    category: "Pressing Trap",
+    tactical_mode: "pressing",
+    recommended_formation: "4-3-3",
+    objective: "Position the front three and midfielders to press opposition build-up effectively.",
+    ball: { x: 82, z: 24 },
+  },
+  {
+    id: "SC_FOOTBALL_004",
+    title: "Defending a Narrow Lead",
+    difficulty: "Beginner",
+    category: "Game Management",
+    tactical_mode: "defensive",
+    recommended_formation: "4-4-2",
+    objective: "Protect dangerous central box spaces without losing all counterattacking outlets.",
+    ball: { x: 34, z: 46 },
+  },
+];

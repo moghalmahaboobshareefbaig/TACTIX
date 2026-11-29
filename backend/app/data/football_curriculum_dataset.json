@@ -1,0 +1,105 @@
+{
+  "basic_rules": [
+    {"rule": "Match Duration", "description": "90 minutes (2 x 45 min halves) + injury time", "enforcement": "Referee adds time for stoppages"},
+    {"rule": "Players", "description": "11 per team (1 GK + 10 outfield players)", "enforcement": "Minimum 7 to play"},
+    {"rule": "Ball Control", "description": "Feet, chest, head, thighs (not hands/arms except GK)", "enforcement": "Hand ball = indirect/direct free kick"},
+    {"rule": "Offside", "description": "Player ahead of ball and second-last opponent when passed to", "enforcement": "No offside from throw-ins, corner kicks, goal kicks"},
+    {"rule": "Fouls", "description": "Pushing, tripping, tackling dangerously, holding", "enforcement": "Yellow card (caution) or red card (dismissal)"},
+    {"rule": "Penalty", "description": "Direct free kick from 12 yards for fouls in penalty area", "enforcement": "Awarded for handball, violent contact, or dangerous play"},
+    {"rule": "Throw-in", "description": "Restart after ball goes out on sideline", "enforcement": "Both feet on ground, ball over head, from behind line"},
+    {"rule": "Goal Kick", "description": "Restart when ball goes out over goal line (attacking team)", "enforcement": "Kicked from goal area by defending team"},
+    {"rule": "Corner Kick", "description": "Restart when ball goes out over goal line (defending team)", "enforcement": "Kicked from corner by attacking team"}
+  ],
+  "techniques": [
+    {"technique": "Passing", "description": "Short/long ball distribution with inside/outside foot", "purpose": "Build play, maintain possession, create chances"},
+    {"technique": "Dribbling", "description": "Running with ball at feet, using body feints", "purpose": "Beat defenders, advance upfield, create space"},
+    {"technique": "Shooting", "description": "Strike ball with power toward goal (instep, volley, header)", "purpose": "Score goals"},
+    {"technique": "Heading", "description": "Contact ball with forehead in air", "purpose": "Defend, score, clear danger, redirect play"},
+    {"technique": "Tackling", "description": "Slide or standing challenge to win possession", "purpose": "Regain ball, stop opponent's advance"},
+    {"technique": "Trapping/Control", "description": "First touch to stop/slow moving ball", "purpose": "Prepare for next action (pass, shoot, dribble)"},
+    {"technique": "Crossing", "description": "Pass from wing toward penalty area", "purpose": "Create scoring opportunities from wide areas"},
+    {"technique": "Chipping", "description": "Soft, lofted pass over defenders", "purpose": "Bypass defensive lines, create through balls"},
+    {"technique": "Shielding", "description": "Body position between ball and opponent", "purpose": "Protect possession, buy time"},
+    {"technique": "Marking", "description": "Stay close to opponent to limit their play", "purpose": "Defensive positioning, prevent dangerous passes"}
+  ],
+  "formations": [
+    {"formation": "4-4-2", "def": 4, "mid": 4, "fwd": 2, "strengths": "Balanced, traditional, direct", "weaknesses": "Vulnerable on wings"},
+    {"formation": "4-3-3", "def": 4, "mid": 3, "fwd": 3, "strengths": "Flexible, attacking, defensive cover", "weaknesses": "Requires disciplined midfield"},
+    {"formation": "3-5-2", "def": 3, "mid": 5, "fwd": 2, "strengths": "Wing-back width, midfield control", "weaknesses": "Exposed center-backs"},
+    {"formation": "5-3-2", "def": 5, "mid": 3, "fwd": 2, "strengths": "Defensive solidity, counter-attack", "weaknesses": "Limited attacking width"},
+    {"formation": "4-2-3-1", "def": 4, "mid": 5, "fwd": 1, "strengths": "Defensive security, creative midfield", "weaknesses": "Crowded midfield"}
+  ],
+  "tactical_concepts": [
+    {"concept": "Pressing", "description": "Aggressive defending high up the pitch to win ball quickly"},
+    {"concept": "Possession", "description": "Keeping the ball to control match tempo and create chances"},
+    {"concept": "Transition", "description": "Quick shift from defense to attack (counter-attack) or vice versa"},
+    {"concept": "Positioning", "description": "Spacing and movement to create passing lanes and defensive cover"},
+    {"concept": "Set Pieces", "description": "Corner kicks, free kicks, throw-ins—rehearsed attacking/defending routines"}
+  ],
+  "progression_framework": [
+    {"phase": "Technical", "phase_order": 1, "focus": "Perfect technique in isolation", "weeks": "Weeks 1-2", "intensity": "Low", "intensity_score": 1},
+    {"phase": "Tactical", "phase_order": 2, "focus": "Add defenders/pressure", "weeks": "Weeks 3-4", "intensity": "Medium", "intensity_score": 2},
+    {"phase": "Game-Speed", "phase_order": 3, "focus": "Full intensity, game scenarios", "weeks": "Weeks 5-6", "intensity": "High", "intensity_score": 3},
+    {"phase": "Competition", "phase_order": 4, "focus": "Small-sided games, tournaments", "weeks": "Weeks 7-8", "intensity": "Maximum", "intensity_score": 4}
+  ],
+  "weekly_structure": [
+    {"day": "Monday", "session_type": "Recovery + Technical", "focus": "Individual position drills", "duration_min": 60},
+    {"day": "Tuesday", "session_type": "Tactical", "focus": "Positional combinations, small groups", "duration_min": 75},
+    {"day": "Wednesday", "session_type": "Possession & Pressing", "focus": "Rondos, transition drills", "duration_min": 70},
+    {"day": "Thursday", "session_type": "Set Pieces", "focus": "Corners, free kicks, throw-ins", "duration_min": 60},
+    {"day": "Friday", "session_type": "Game-Speed", "focus": "Full-intensity position drills", "duration_min": 75},
+    {"day": "Saturday", "session_type": "Small-Sided Games", "focus": "7v7 or 9v9 match scenarios", "duration_min": 60},
+    {"day": "Sunday", "session_type": "Match Day", "focus": "Full 11v11 competitive match", "duration_min": 90}
+  ],
+  "drills": [
+    {"position_group": "Goalkeeper", "role": "GK", "drill": "Diving Reaction Drill", "objective": "Improve explosive diving and shot-stopping reflexes", "volume": "3 sets x 10 reps", "focus": "Explosive push-off, hand positioning, body shape"},
+    {"position_group": "Goalkeeper", "role": "GK", "drill": "Distribution & Footwork", "objective": "Build accurate passing and ball control under pressure", "volume": "5 min continuous", "focus": "First touch, accuracy, decision-making, quick release"},
+    {"position_group": "Goalkeeper", "role": "GK", "drill": "Sweeping & 1v1", "objective": "Develop positioning off the line and dealing with through balls", "volume": "3 sets x 8 reps", "focus": "Reading the game, decision-making, command of area"},
+    {"position_group": "Goalkeeper", "role": "GK", "drill": "High Ball Handling", "objective": "Claim crosses, corners, and high balls with confidence", "volume": "3 sets x 12 reps", "focus": "Positioning, communication, bravery, secure handling"},
+    {"position_group": "Goalkeeper", "role": "GK", "drill": "Penalty Kick Preparation", "objective": "Improve penalty-stopping technique and mental resilience", "volume": "2 sets x 10 penalties", "focus": "Positioning, reaction speed, confidence, consistency"},
+
+    {"position_group": "Defender", "role": "CB", "drill": "Heading & Clearance", "objective": "Master aerial dominance and defensive headers", "volume": "3 sets x 15 reps", "focus": "Timing, positioning, power, clearing direction"},
+    {"position_group": "Defender", "role": "CB", "drill": "1v1 Marking & Tackling", "objective": "Develop close marking and clean tackling technique", "volume": "3 sets x 10 reps", "focus": "Body position, anticipation, timing tackle"},
+    {"position_group": "Defender", "role": "CB", "drill": "Pass Interception", "objective": "Improve reading the game and intercepting passes", "volume": "3 sets x 12 reps", "focus": "Positioning, anticipation, reaction time, distribution"},
+    {"position_group": "Defender", "role": "CB", "drill": "Building from Back", "objective": "Develop composure and distribution under pressure", "volume": "5 min continuous", "focus": "First touch, vision, accuracy, decision-making"},
+
+    {"position_group": "Defender", "role": "LB/RB", "drill": "Crossing Defense & Recovery", "objective": "Stop wide attacks and recover to defensive position quickly", "volume": "3 sets x 10 reps", "focus": "Positioning, pressure timing, recovery pace"},
+    {"position_group": "Defender", "role": "LB/RB", "drill": "1v1 Dribbling Defense", "objective": "Master one-on-one defending on the wing", "volume": "3 sets x 8 reps", "focus": "Jockeying, body shape, timing tackle"},
+    {"position_group": "Defender", "role": "LB/RB", "drill": "Attacking Support (Overlapping)", "objective": "Develop attacking runs and crossing from deep", "volume": "3 sets x 10 reps", "focus": "Timing run, acceleration, crossing accuracy"},
+    {"position_group": "Defender", "role": "LB/RB", "drill": "Transition Drill (Defense to Attack)", "objective": "Quickly shift from defending to supporting attack", "volume": "3 sets x 8 reps", "focus": "Awareness, positioning, passing options, transition pace"},
+
+    {"position_group": "Defender", "role": "LWB/RWB", "drill": "Stamina & Positioning (Box-to-Box)", "objective": "Build endurance for constant attacking and defending", "volume": "5 sets x 3 minutes", "focus": "Aerobic fitness, positioning awareness, recovery pace"},
+    {"position_group": "Defender", "role": "LWB/RWB", "drill": "Wide Attacking Combinations", "objective": "Create width and deliver quality crosses", "volume": "3 sets x 12 reps", "focus": "First touch, timing passes, crossing accuracy"},
+
+    {"position_group": "Midfielder", "role": "CM", "drill": "Box-to-Box Running & Passing", "objective": "Develop all-around play linking defense and attack", "volume": "3 sets x 10 reps", "focus": "Ball control, timing runs, passing accuracy"},
+    {"position_group": "Midfielder", "role": "CM", "drill": "Possession Rondo (Keep-Away)", "objective": "Build short passing, movement, and positioning awareness", "volume": "4 sets x 4 minutes", "focus": "Positioning, first touch, quick passing, off-ball movement"},
+    {"position_group": "Midfielder", "role": "CM", "drill": "Pressing & Winning Ball", "objective": "Improve defensive intensity and ball-winning technique", "volume": "3 sets x 12 reps", "focus": "Pressure timing, positioning, intensity"},
+    {"position_group": "Midfielder", "role": "CM", "drill": "Through Ball Accuracy", "objective": "Develop vision and precision passing between lines", "volume": "3 sets x 15 reps", "focus": "Vision, passing accuracy, weight of pass, timing"},
+
+    {"position_group": "Midfielder", "role": "CDM/DM", "drill": "Interception & Reading Play", "objective": "Master anticipation and breaking up opposition play", "volume": "3 sets x 15 reps", "focus": "Positioning, anticipation, reaction time, composure"},
+    {"position_group": "Midfielder", "role": "CDM/DM", "drill": "Shielding & Ball Protection", "objective": "Develop body positioning to protect possession under pressure", "volume": "3 sets x 10 reps", "focus": "Body position, balance, awareness, decision-making"},
+    {"position_group": "Midfielder", "role": "CDM/DM", "drill": "Defensive Positioning Drill", "objective": "Improve positioning to cover defensive gaps", "volume": "3 sets x 8 minutes", "focus": "Positioning, communication, reading game, covering space"},
+    {"position_group": "Midfielder", "role": "CDM/DM", "drill": "Simple Passing Under Pressure", "objective": "Maintain possession with accurate, simple distribution", "volume": "3 sets x 12 reps", "focus": "Accuracy, composure, decision-making, quick release"},
+
+    {"position_group": "Midfielder", "role": "CAM/AM", "drill": "Creating Chances (Final Third)", "objective": "Develop playmaking and chance creation in attacking third", "volume": "3 sets x 12 reps", "focus": "Vision, creativity, passing accuracy, timing"},
+    {"position_group": "Midfielder", "role": "CAM/AM", "drill": "Dribbling & Ball Carrying", "objective": "Improve close control and beating defenders", "volume": "3 sets x 10 reps", "focus": "Ball control, acceleration, change of direction"},
+    {"position_group": "Midfielder", "role": "CAM/AM", "drill": "Shooting from Distance", "objective": "Develop long-range shooting and goal-scoring threat", "volume": "3 sets x 15 reps", "focus": "Shot technique, accuracy, power, composure"},
+    {"position_group": "Midfielder", "role": "CAM/AM", "drill": "One-Touch Passing Combination", "objective": "Build quick, flowing attacking play", "volume": "3 sets x 10 reps", "focus": "First-touch quality, timing, accuracy, movement"},
+
+    {"position_group": "Midfielder", "role": "LM/RM/LW/RW", "drill": "Crossing Accuracy", "objective": "Deliver quality crosses from wide areas", "volume": "3 sets x 15 reps", "focus": "First touch, dribbling, crossing accuracy, timing"},
+    {"position_group": "Midfielder", "role": "LM/RM/LW/RW", "drill": "1v1 Dribbling (Beat Defender)", "objective": "Master one-on-one dribbling and creating space", "volume": "3 sets x 10 reps", "focus": "Ball control, acceleration, change of direction"},
+    {"position_group": "Midfielder", "role": "LM/RM/LW/RW", "drill": "Cutting Inside & Shooting", "objective": "Develop inside-cutting runs and shooting from wide", "volume": "3 sets x 12 reps", "focus": "Timing run, ball control, shot accuracy"},
+    {"position_group": "Midfielder", "role": "LM/RM/LW/RW", "drill": "Receiving & Turning Under Pressure", "objective": "Improve receiving technique and turning away from defenders", "volume": "3 sets x 10 reps", "focus": "First touch, body shape, turning technique"},
+
+    {"position_group": "Forward", "role": "ST/CF", "drill": "Finishing (Multiple Angles)", "objective": "Improve shooting accuracy and composure in front of goal", "volume": "3 sets x 15 reps", "focus": "First touch, shot accuracy, power, composure"},
+    {"position_group": "Forward", "role": "ST/CF", "drill": "Heading & Aerial Finishing", "objective": "Score headers from crosses and set pieces", "volume": "3 sets x 12 reps", "focus": "Timing, positioning, power, accuracy"},
+    {"position_group": "Forward", "role": "ST/CF", "drill": "Movement in Box (Finding Space)", "objective": "Develop intelligent positioning to receive and finish", "volume": "3 sets x 10 reps", "focus": "Positioning, timing runs, reading space"},
+    {"position_group": "Forward", "role": "ST/CF", "drill": "Hold-Up Play & Layoff", "objective": "Improve receiving back-to-goal and creating for teammates", "volume": "3 sets x 12 reps", "focus": "Body position, shielding, timing layoff"},
+    {"position_group": "Forward", "role": "ST/CF", "drill": "Penalty Kick Execution", "objective": "Develop confidence and accuracy from 12-yard spot", "volume": "2 sets x 10 penalties", "focus": "Technique, placement, composure, confidence"},
+
+    {"position_group": "Forward", "role": "SS", "drill": "Linking Play (Midfield to Attack)", "objective": "Develop playmaking while supporting main striker", "volume": "3 sets x 12 reps", "focus": "Vision, timing, passing accuracy, decision-making"},
+    {"position_group": "Forward", "role": "SS", "drill": "Creating Space for Striker", "objective": "Improve positioning to open up chances for main striker", "volume": "3 sets x 10 reps", "focus": "Positioning, timing runs, awareness"},
+    {"position_group": "Forward", "role": "SS", "drill": "Combination Play (1-2 Passing)", "objective": "Develop quick passing combinations to break down defense", "volume": "3 sets x 12 reps", "focus": "First touch, timing, accuracy, movement"},
+    {"position_group": "Forward", "role": "SS", "drill": "Shooting & Scoring", "objective": "Develop secondary goal-scoring threat", "volume": "3 sets x 15 reps", "focus": "Shot technique, accuracy, composure, confidence"}
+  ]
+}

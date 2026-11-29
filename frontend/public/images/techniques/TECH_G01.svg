@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="flood" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stadium Backdrop & Floodlights -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect width="800" height="360" fill="url(#flood)"/>
+  <circle cx="140" cy="68" r="18" fill="#e0f2fe" opacity="0.25"/>
+  <circle cx="660" cy="68" r="18" fill="#e0f2fe" opacity="0.25"/>
+
+  <!-- Striped Football Pitch -->
+  <rect x="0" y="340" width="800" height="260" fill="url(#turf)"/>
+  <g opacity="0.18">
+    <polygon points="80,340 180,340 120,600 0,600" fill="#22c55e"/>
+    <polygon points="280,340 380,340 360,600 240,600" fill="#22c55e"/>
+    <polygon points="480,340 580,340 600,600 480,600" fill="#22c55e"/>
+    <polygon points="680,340 780,340 800,600 720,600" fill="#22c55e"/>
+  </g>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#f8fafc" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Tactical Ground Ring -->
+  <ellipse cx="360.0" cy="456" rx="115" ry="26" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="2.5"/>
+
+  
+    <g>
+      <polygon points="560,215 745,215 763,370 574,370" fill="#0f172a" fill-opacity="0.35"/>
+      <line x1="586.4" y1="215" x2="598.4" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="612.9" y1="215" x2="624.9" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="639.3" y1="215" x2="651.3" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="665.7" y1="215" x2="677.7" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="692.1" y1="215" x2="704.1" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="718.6" y1="215" x2="730.6" y2="370" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="560" y1="246.0" x2="760.0" y2="246.0" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="560" y1="277.0" x2="760.0" y2="277.0" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="560" y1="308.0" x2="760.0" y2="308.0" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/><line x1="560" y1="339.0" x2="760.0" y2="339.0" stroke="#cbd5e1" stroke-opacity="0.22" stroke-width="1.2"/>
+      <polyline points="560,370 560,215 745,215 745,370" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+    
+  
+    <g transform="translate(360.0,360.0) scale(1.00,1.00)">
+      <ellipse cx="0" cy="96" rx="48" ry="12" fill="#020617" opacity="0.45"/>
+      <!-- Back Arm -->
+      <line x1="18.5" y1="-75.8" x2="1.4" y2="-33.1" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="1.4" cy="-33.1" r="7.5" fill="#fde68a"/>
+      <!-- Support Leg -->
+      <line x1="0.0" y1="-0.0" x2="15.1" y2="41.3" stroke="#78350f" stroke-width="16" stroke-linecap="round"/>
+      <line x1="15.1" y1="41.3" x2="-8.6" y2="76.0" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="-1.6" cy="79.0" rx="12" ry="6" fill="#0f172a"/>
+      <!-- Active Leg -->
+      <line x1="0.0" y1="-0.0" x2="15.8" y2="43.2" stroke="#78350f" stroke-width="17" stroke-linecap="round"/>
+      <line x1="15.8" y1="43.2" x2="4.9" y2="85.8" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="12.9" cy="88.8" rx="13" ry="6.5" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+      <!-- Torso Jersey -->
+      <line x1="0.0" y1="-0.0" x2="18.5" y2="-75.8" stroke="#f59e0b" stroke-width="26" stroke-linecap="round"/>
+      <!-- Front Arm -->
+      <line x1="18.5" y1="-75.8" x2="36.5" y2="-31.2" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="36.5" cy="-31.2" r="7.5" fill="#fde68a"/>
+      <!-- Head -->
+      <circle cx="25.8" cy="-102.8" r="17" fill="#f1c29b" stroke="#0f172a" stroke-width="2"/>
+      <path d="M 11.8 -108.8 Q 25.8 -124.8 39.8 -107.8" fill="#1e293b"/>
+    </g>
+    
+  
+    <g transform="translate(507.0,429.1)">
+      <circle cx="0" cy="0" r="20.5" fill="#38bdf8" opacity="0.18"/>
+      <circle cx="0" cy="0" r="14.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="0,-6 6,-2 4,5 -4,5 -6,-2" fill="#1e293b"/>
+      <line x1="0" y1="-6" x2="0" y2="-14.5" stroke="#334155" stroke-width="1.5"/>
+      <line x1="6" y1="-2" x2="13.3" y2="-4" stroke="#334155" stroke-width="1.5"/>
+      <line x1="-6" y1="-2" x2="-13.3" y2="-4" stroke="#334155" stroke-width="1.5"/>
+    </g>
+    
+
+  <!-- Subtle Technique Watermark Badge -->
+  <rect x="24" y="24" width="330" height="54" rx="12" fill="#020617" fill-opacity="0.78" stroke="#1e293b"/>
+  <text x="40" y="47" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">CATEGORY G · GOALKEEPING TECHNIQUES</text>
+  <text x="40" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="17" font-weight="800">Ready stance</text>
+</svg>

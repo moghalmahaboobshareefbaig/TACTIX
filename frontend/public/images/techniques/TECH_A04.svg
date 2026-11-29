@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="flood" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stadium Backdrop & Floodlights -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect width="800" height="360" fill="url(#flood)"/>
+  <circle cx="140" cy="68" r="18" fill="#e0f2fe" opacity="0.25"/>
+  <circle cx="660" cy="68" r="18" fill="#e0f2fe" opacity="0.25"/>
+
+  <!-- Striped Football Pitch -->
+  <rect x="0" y="340" width="800" height="260" fill="url(#turf)"/>
+  <g opacity="0.18">
+    <polygon points="80,340 180,340 120,600 0,600" fill="#22c55e"/>
+    <polygon points="280,340 380,340 360,600 240,600" fill="#22c55e"/>
+    <polygon points="480,340 580,340 600,600 480,600" fill="#22c55e"/>
+    <polygon points="680,340 780,340 800,600 720,600" fill="#22c55e"/>
+  </g>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#f8fafc" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Tactical Ground Ring -->
+  <ellipse cx="290.0" cy="456" rx="115" ry="26" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="2.5"/>
+
+  <path d="M 514.1 309.1 Q 424.1 344.1 334.1 429.1" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 5"/>
+  
+    <g transform="translate(290.0,360.0) scale(1.00,1.00)">
+      <ellipse cx="0" cy="96" rx="48" ry="12" fill="#020617" opacity="0.45"/>
+      <!-- Back Arm -->
+      <line x1="7.8" y1="-77.6" x2="-3.1" y2="-32.9" stroke="#10b981" stroke-width="11" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="-3.1" cy="-32.9" r="5.5" fill="#f1c29b"/>
+      <!-- Support Leg -->
+      <line x1="0.0" y1="-0.0" x2="4.4" y2="43.8" stroke="#064e3b" stroke-width="16" stroke-linecap="round"/>
+      <line x1="4.4" y1="43.8" x2="-4.8" y2="84.8" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="2.2" cy="87.8" rx="12" ry="6" fill="#0f172a"/>
+      <!-- Active Leg -->
+      <line x1="0.0" y1="-0.0" x2="27.8" y2="36.6" stroke="#064e3b" stroke-width="17" stroke-linecap="round"/>
+      <line x1="27.8" y1="36.6" x2="32.2" y2="80.4" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>
+      <ellipse cx="40.2" cy="83.4" rx="13" ry="6.5" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+      <!-- Torso Jersey -->
+      <line x1="0.0" y1="-0.0" x2="7.8" y2="-77.6" stroke="#10b981" stroke-width="26" stroke-linecap="round"/>
+      <!-- Front Arm -->
+      <line x1="7.8" y1="-77.6" x2="19.1" y2="-31.0" stroke="#10b981" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="19.1" cy="-31.0" r="5.5" fill="#f1c29b"/>
+      <!-- Head -->
+      <circle cx="12.8" cy="-105.2" r="17" fill="#f1c29b" stroke="#0f172a" stroke-width="2"/>
+      <path d="M -1.2 -111.2 Q 12.8 -127.2 26.8 -110.2" fill="#1e293b"/>
+    </g>
+    
+  
+    <g transform="translate(334.1,429.1)">
+      <circle cx="0" cy="0" r="20.5" fill="#38bdf8" opacity="0.18"/>
+      <circle cx="0" cy="0" r="14.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <polygon points="0,-6 6,-2 4,5 -4,5 -6,-2" fill="#1e293b"/>
+      <line x1="0" y1="-6" x2="0" y2="-14.5" stroke="#334155" stroke-width="1.5"/>
+      <line x1="6" y1="-2" x2="13.3" y2="-4" stroke="#334155" stroke-width="1.5"/>
+      <line x1="-6" y1="-2" x2="-13.3" y2="-4" stroke="#334155" stroke-width="1.5"/>
+    </g>
+    
+
+  <!-- Subtle Technique Watermark Badge -->
+  <rect x="24" y="24" width="330" height="54" rx="12" fill="#020617" fill-opacity="0.78" stroke="#1e293b"/>
+  <text x="40" y="47" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">CATEGORY A · BALL CONTROL TECHNIQUES</text>
+  <text x="40" y="67" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="17" font-weight="800">Sole control</text>
+</svg>

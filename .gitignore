@@ -1,0 +1,14 @@
+.env
+backend/venv/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.db-info
+**/__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
